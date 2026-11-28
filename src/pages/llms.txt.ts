@@ -19,7 +19,7 @@ export const GET: APIRoute = () => {
 - GitHub: ${p.github}
 
 ## Featured project: ${site.studia.name}
-An AI study app for university students on ${site.studia.platforms.en}. ${p.name} designed its architecture, directed its AI-assisted development and built its Node.js server (AI requests go through the server, so API keys never ship in the app). Website: ${site.studia.url}
+An AI study app for university students on ${site.studia.platforms.en}. ${p.name} designed its architecture and built its Node.js server (AI requests go through the server, so no key ships inside the app); AI tools wrote part of the app under his design and review. In testing with real users; Google Play planned for late 2026 or early 2027. Website: ${site.studia.url}
 
 ## Team project: ${site.fixnext.name} (${site.fixnext.event.en}, ${site.fixnext.dates.en})
 A hackathon project by a team of four Sheridan students that ranks every vulnerability (CVE) published in 2026 by how likely attackers are to actually use it (LightGBM + IBM Granite, Streamlit dashboard, Google Gemini assistant). The team split the work and every part was needed; the team built the model together. Besides that, ${p.name}'s own part: the GitHub repository, hosting and deployments (Streamlit Community Cloud and fixnext.select on GitHub Pages), the dashboard's first version, and the fix that made the Gemini assistant work on Streamlit Cloud on demo day. Live: ${site.fixnext.url} · Code: ${site.fixnext.repo}

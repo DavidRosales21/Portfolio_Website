@@ -2,6 +2,7 @@
 /**
  * Case study: studIA Notes — content/05-projects.md. Facts only from clients/studianotes/ (never the app repo).
  * The website is mentioned only as part of the product, never as "web developer" work (client-intake S3).
+ * Copy rewritten with David on 2026-11-17 (content/reescritura-2026-11-es.md).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StudiaScreens from '../components/StudiaScreens.astro';
@@ -20,84 +21,86 @@ const s = site.studia;
 const c = {
   en: {
     title: 'studIA Notes Case Study: Architecture, AI & Server Design',
-    description: 'How David Rosales designed studIA Notes: one Flutter app for Android and Windows, a Node.js server that keeps API keys safe, and AI-assisted development.',
-    h1: 'studIA Notes: designing and shipping an AI study app',
-    intro: 'How I designed the architecture of an AI note-taking app for university students, directed its AI-assisted development and built the server behind it.',
-    facts: [['Role', 'Founder, architect and only developer'], ['Platforms', s.platforms.en], ['Stack', s.stack.join(' · ')]],
-    status: 'Status', statusText: 'In closed testing with real users · Windows installer available',
+    description: 'How David Rosales built studIA Notes: one Flutter app for Android and Windows, a Node.js server that keeps the AI key safe, and AI used with judgment.',
+    h1: 'studIA Notes: how I built my AI study app',
+    intro: 'I designed it, built its server and used AI to write a good part of the app. Here’s how and why.',
+    facts: [['My role', 'Founder and only developer'], ['Runs on', s.platforms.en], ['Built with', s.stack.join(' · ')]],
+    status: 'Status', statusText: 'In testing with real users · Windows installer',
     problemH2: 'The problem',
-    problem: 'University students juggle slides, PDFs and handwritten notes across different apps, then cram before exams without knowing what to review. I couldn’t find an app that let me study the way I wanted, so I designed one.',
+    problem: 'University students have everything scattered: slides in one app, PDFs in another, notes on paper. And in the end we cram without knowing what to review. I couldn’t find an app that let me study my way, so I made one.',
     whatH2: 'What it does',
-    what: ['Handwritten notes with a stylus', 'Import PDF slides or scan paper notes', 'Summaries, quizzes, flashcards and mind maps made from your own pages', 'Answers to questions about your notes', 'Spaced repetition and an exam plan', 'Lecture recording synced with what you write', 'Sharing through a .studia file'],
-    archH2: 'Architecture',
-    arch: 'One Flutter codebase runs on Android and Windows. Notebooks live on the device. When a student asks for AI help, the app sends only what’s needed — page text, page images or a transcript — to my Node.js server, which calls the AI provider. The API key never leaves the server.',
-    decisionsH2: 'Key decisions',
+    what: ['Take handwritten notes with a stylus', 'Import PDF slides or scan paper notes', 'Get summaries, quizzes, flashcards and mind maps from your own pages', 'Answer questions about your notes', 'Spaced repetition and an exam plan', 'Record the lecture, synced with what you write', 'Share notebooks with a .studia file'],
+    archH2: 'How it works inside',
+    arch: 'One codebase (Flutter) runs on Android and Windows. Your notebooks stay on your device. When you ask the AI for something, the app sends only what’s needed to my server, and the server is the one that talks to the AI. The key never leaves it.',
+    decisionsH2: '5 decisions I made',
     decisions: [
-      ['AI only through the server', 'An API key inside an app can be extracted. Keeping it on the server also lets me control usage and costs.'],
-      ['Notebooks stay on the device', 'Privacy by default. The server stores no notes or images, and audio is never sent.'],
-      ['One Flutter codebase for two platforms', 'One person can maintain Android and Windows. Platform differences, like on-device handwriting recognition on Android, are handled explicitly.'],
-      ['Offline first', 'Writing, organising and reviewing work without a connection — students don’t always have one.'],
-      ['Purchases validated on the server', 'The app never decides by itself who has a paid plan.'],
+      ['AI only goes through my server', 'A key inside an app can be extracted. And on the server I control how much it’s used and what it costs.'],
+      ['Your notes stay on your device', 'The server stores no notes or images, and audio is never sent.'],
+      ['One codebase for two platforms', 'That way one person can maintain Android and Windows.'],
+      ['It works offline', 'Writing, organizing and reviewing don’t need a connection, because there isn’t always one.'],
+      ['Payments are confirmed on the server', 'The app never decides on its own who paid.'],
     ],
-    aiH2: 'How I worked with AI',
-    ai: 'I designed the program’s structure and used AI tools to write much of the app code, under my direction. I reviewed and integrated what they produced, and I built everything on the server side myself, including how API keys are handled.',
+    aiH2: 'How I used AI',
+    ai: 'I designed the structure. Then I asked the AI for specific pieces, reviewed what it wrote and put it together. The server, with everything around the keys, I built myself.',
     aiExample: '', // David's real decision or correction: shown once he sends it (empty = hidden)
     hardH2: 'The hardest part',
     hard: '', // the problem that cost him the most and how he solved it (empty = section hidden)
-    resultH2: 'Result',
-    result: 'A working product on two platforms, in closed testing with real users, with a Windows installer and a Google Play launch on October 27, 2026. The product website, studianotes.com, is served by the same Node.js server.',
+    resultH2: 'Where it is today',
+    result: 'It works on Android and Windows and is in testing with real users. The website, studianotes.com, runs on the same server.',
+    play: 'I plan to publish it on Google Play in late 2026 or early 2027.',
     nextH2: 'What’s next',
-    next: 'Cloud sync, share links and class groups — once there’s a steady user base.',
-    faqH2: 'Questions about the project',
+    next: 'Cloud sync, sharing with a link and class groups, once there’s a steady user base.',
+    faqH2: 'Questions',
     tocLabel: 'On this page',
-    ctaH2: 'Want to talk about how I built it?',
+    ctaH2: 'Want me to walk you through how I built it?',
     visit: 'Visit studianotes.com',
     repo: 'See the GitHub repo',
     faq: [
-      { q: 'Did you build studIA alone?', a: 'Yes. I’m the only person on the project: I designed the architecture, directed the AI-assisted development of the app and built the server.' },
-      { q: 'Can I see the code?', a: 'The source code is private because studIA is a live product. I’m happy to walk through the code and the architecture in an interview.' },
-      { q: 'Which AI does it use?', a: 'OpenAI models, called only from the server.' },
+      { q: 'Did you build it alone?', a: 'Yes, I’m the only person on the project. I designed the app, built the server and used AI to write part of the app, reviewing all of it.' },
+      { q: 'Can I see the code?', a: 'It’s private because the app is in use. In an interview I’m happy to show it to you.' },
+      { q: 'Which AI does it use?', a: 'OpenAI models, always through the server.' },
     ],
   },
   es: {
     title: 'Caso studIA Notes: arquitectura, IA y diseño del servidor',
-    description: 'Cómo David Rosales diseñó studIA Notes: una app Flutter para Android y Windows, un servidor Node.js que protege las API keys y desarrollo asistido por IA.',
-    h1: 'studIA Notes: diseñar y publicar una app de estudio con IA',
-    intro: 'Cómo diseñé la arquitectura de una app de apuntes con IA para universitarios, dirigí su desarrollo asistido por IA y construí el servidor que la sostiene.',
-    facts: [['Rol', 'Fundador, arquitecto y único desarrollador'], ['Plataformas', s.platforms.es], ['Stack', s.stack.join(' · ')]],
-    status: 'Estado', statusText: 'En pruebas cerradas con usuarios reales · instalador de Windows disponible',
+    description: 'Cómo hizo David Rosales studIA Notes: una app en Flutter para Android y Windows, un servidor en Node.js que protege la clave de la IA y la IA usada con criterio.',
+    h1: 'studIA Notes: cómo hice mi app para estudiar con IA',
+    intro: 'La diseñé, programé su servidor y usé IA para escribir buena parte de la app. Aquí cuento cómo y por qué.',
+    facts: [['Mi papel', 'Fundador y único desarrollador'], ['Funciona en', s.platforms.es], ['Hecha con', s.stack.join(' · ')]],
+    status: 'Estado', statusText: 'En pruebas con usuarios reales · instalador para Windows',
     problemH2: 'El problema',
-    problem: 'Los universitarios reparten diapositivas, PDF y apuntes a mano entre varias apps, y luego estudian a última hora sin saber qué repasar. No encontraba una app que me dejara estudiar como yo quería, así que diseñé una.',
+    problem: 'Los universitarios tenemos todo regado: diapositivas en una app, PDF en otra, apuntes en papel. Y al final estudiamos a última hora sin saber qué repasar. No encontraba una app que me dejara estudiar a mi manera, así que hice una.',
     whatH2: 'Qué hace',
-    what: ['Apuntes a mano con lápiz', 'Importar diapositivas en PDF o escanear apuntes en papel', 'Resúmenes, cuestionarios, fichas y mapas mentales hechos con tus propias páginas', 'Respuestas a preguntas sobre tus apuntes', 'Repaso espaciado y plan de examen', 'Grabación de la clase sincronizada con lo que escribes', 'Compartir con un archivo .studia'],
-    archH2: 'Arquitectura',
-    arch: 'Un solo código en Flutter funciona en Android y Windows. Los cuadernos viven en el dispositivo. Cuando un estudiante pide ayuda a la IA, la app envía solo lo necesario (el texto de la página, sus imágenes o una transcripción) a mi servidor en Node.js, que es el que llama al proveedor de IA. La API key nunca sale del servidor.',
-    decisionsH2: 'Decisiones clave',
+    what: ['Tomar apuntes a mano, con lápiz', 'Importar diapositivas en PDF o escanear apuntes de papel', 'Sacar resúmenes, cuestionarios, fichas y mapas mentales de tus propias páginas', 'Responder preguntas sobre tus apuntes', 'Repaso espaciado y plan para el examen', 'Grabar la clase, sincronizada con lo que escribes', 'Compartir cuadernos con un archivo .studia'],
+    archH2: 'Cómo funciona por dentro',
+    arch: 'Un solo código (Flutter) sirve para Android y Windows. Tus cuadernos se guardan en tu dispositivo. Cuando le pides algo a la IA, la app manda solo lo necesario a mi servidor, y es el servidor el que habla con la IA. La clave nunca sale de ahí.',
+    decisionsH2: '5 decisiones que tomé',
     decisions: [
-      ['La IA solo a través del servidor', 'Una clave dentro de una app se puede extraer. En el servidor, además, controlo el uso y los costes.'],
-      ['Los cuadernos se quedan en el dispositivo', 'Privacidad por defecto: el servidor no guarda apuntes ni imágenes, y el audio nunca se envía.'],
-      ['Un solo código en Flutter para dos plataformas', 'Una sola persona puede mantener Android y Windows. Las diferencias, como el reconocimiento de letra en Android, se manejan de forma explícita.'],
-      ['Primero sin conexión', 'Escribir, organizar y repasar funcionan sin internet: los estudiantes no siempre tienen conexión.'],
-      ['Las compras se validan en el servidor', 'La app nunca decide por sí sola quién tiene un plan de pago.'],
+      ['La IA solo pasa por mi servidor', 'Una clave dentro de una app se puede sacar. Y en el servidor controlo cuánto se usa y cuánto cuesta.'],
+      ['Tus apuntes se quedan en tu dispositivo', 'El servidor no guarda apuntes ni imágenes, y el audio nunca se envía.'],
+      ['Un solo código para dos plataformas', 'Así una sola persona puede mantener Android y Windows.'],
+      ['Funciona sin internet', 'Escribir, organizar y repasar no necesitan conexión, porque no siempre hay.'],
+      ['Los pagos se confirman en el servidor', 'La app nunca decide sola quién pagó.'],
     ],
-    aiH2: 'Cómo trabajé con la IA',
-    ai: 'Diseñé la estructura del programa y usé herramientas de IA para escribir buena parte del código de la app, siempre bajo mi dirección. Revisé e integré lo que producían, y todo lo del servidor lo construí yo, incluido el manejo de las API keys.',
+    aiH2: 'Cómo usé la IA',
+    ai: 'Yo diseñé la estructura. Después le pedí a la IA piezas concretas, revisé lo que escribía y lo uní. El servidor, con todo lo de las claves, lo programé yo.',
     aiExample: '', // decisión o corrección real de David: se muestra cuando la mande (vacío = oculto)
     hardH2: 'Lo más difícil',
     hard: '', // lo que más le costó y cómo lo resolvió (vacío = sección oculta)
-    resultH2: 'Resultado',
-    result: 'Un producto que funciona en dos plataformas, en pruebas cerradas con usuarios reales, con instalador de Windows y el lanzamiento en Google Play el 27 de octubre de 2026. La web del producto, studianotes.com, la sirve el mismo servidor en Node.js.',
-    nextH2: 'Qué sigue',
-    next: 'Sincronización en la nube, enlaces para compartir y grupos de clase, cuando haya una base estable de usuarios.',
-    faqH2: 'Preguntas sobre el proyecto',
+    resultH2: 'Dónde está hoy',
+    result: 'Funciona en Android y Windows y está en pruebas con usuarios reales. La web, studianotes.com, corre en el mismo servidor.',
+    play: 'Planeo publicarla en Google Play a finales de 2026 o inicios de 2027.',
+    nextH2: 'Lo que sigue',
+    next: 'Sincronizar en la nube, compartir con un enlace y grupos de clase, cuando haya una base estable de usuarios.',
+    faqH2: 'Preguntas',
     tocLabel: 'En esta página',
-    ctaH2: '¿Quieres que te cuente cómo lo construí?',
+    ctaH2: '¿Quieres que te cuente cómo la hice?',
     visit: 'Visitar studianotes.com',
     repo: 'Ver el repositorio en GitHub',
     faq: [
-      { q: '¿Construiste studIA solo?', a: 'Sí. Soy la única persona en el proyecto: diseñé la arquitectura, dirigí el desarrollo asistido por IA de la app y construí el servidor.' },
-      { q: '¿Puedo ver el código?', a: 'El código es privado porque studIA es un producto en uso. En una entrevista te enseño el código y la arquitectura encantado.' },
-      { q: '¿Qué IA usa?', a: 'Modelos de OpenAI, llamados solo desde el servidor.' },
+      { q: '¿La hiciste solo?', a: 'Sí, soy la única persona en el proyecto. Diseñé la app, programé el servidor y usé IA para escribir parte de la app, revisándolo todo.' },
+      { q: '¿Puedo ver el código?', a: 'Es privado porque la app está en uso. En una entrevista te lo muestro con gusto.' },
+      { q: '¿Qué IA usa?', a: 'Modelos de OpenAI, siempre a través del servidor.' },
     ],
   },
 }[lang];
@@ -142,7 +145,7 @@ const crumbs = [
         <h2 id="problem" data-reveal>{c.problemH2}</h2>
         <p>{c.problem}</p>
         <h2 data-reveal>{c.whatH2}</h2>
-        <ul class="list">{c.what.map((w) => <li>{w}</li>)}</ul>
+        <ul class="points">{c.what.map((w) => <li>{w}</li>)}</ul>
       </div>
     </section>
 
@@ -174,6 +177,7 @@ const crumbs = [
         {c.hard && <p>{c.hard}</p>}
         <h2 id="result" data-reveal>{c.resultH2}</h2>
         <p>{c.result}</p>
+        <p>{s.playUrl ? <a href={s.playUrl} target="_blank" rel="noopener">Google Play</a> : c.play}</p>
         <h2 data-reveal>{c.nextH2}</h2>
         <p>{c.next}</p>
       </div>

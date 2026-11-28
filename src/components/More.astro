@@ -1,0 +1,15 @@
+---
+/**
+ * Short first, long second: the section shows short phrases, and the full paragraphs wait here behind
+ * "Read more". The text stays in the HTML (Google, Ctrl+F and the "Portfolio for AI" file still read it);
+ * the button label is skipped from the AI file.
+ */
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang; label?: string }
+const { lang, label } = Astro.props;
+const text = label ?? (lang === 'es' ? 'Leer más' : 'Read more');
+---
+<details class="more">
+  <summary data-ai-skip>{text}</summary>
+  <div class="more__body stack"><slot /></div>
+</details>

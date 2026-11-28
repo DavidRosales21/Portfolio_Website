@@ -1,6 +1,7 @@
 ---
-/** Competitions index — short cards only (one sentence + 3 key facts); each links to its full story
- *  (CTF → its own page, Datathon → the FixNext case study). Data: site.ts → awards (LOGROS.md, 2026-11-10). */
+/** Competitions index — short cards only (one sentence + key facts + the event badge); each links to its full story
+ *  (CTF → its own page, Datathon → the FixNext case study). Data: site.ts → awards (LOGROS.md, 2026-11-10).
+ *  Copy rewritten with David on 2026-11-17 (content/reescritura-2026-11-es.md); the lesson comes from his LinkedIn post. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CompetitionCard from '../components/CompetitionCard.astro';
@@ -11,18 +12,21 @@ import { t } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ui = t(lang);
+const post = site.linkedinPosts.find((x) => x.id === 'competitions-2026-11');
 const c = {
   en: {
     title: 'Competitions: CTF and Hackathon Results — David Rosales',
-    description: 'David Rosales’s competition results: 2nd place overall at Ontario’s Cyber Security CTF Challenge 2026 and finalist in the Sheridan Datathon 2026 IBM track.',
+    description: 'David Rosales’s competition results: 2nd place overall at Ontario’s Cyber Security CTF Competition 2026 and finalist in the Sheridan Datathon 2026 IBM track.',
     h1: 'Competitions',
-    intro: 'Results from competitions against the clock, on my own and in a team. Here’s the short version; each one links to the full story.',
+    intro: 'Competitions against the clock, on my own and in a team. What they taught me: finding the answer is half the work; explaining it well is the other half.',
+    post: 'Both of them, on LinkedIn',
   },
   es: {
     title: 'Competencias: resultados en CTF y hackathon — David Rosales',
     description: 'Resultados de David Rosales en competencias: 2.º lugar general en el CTF de ciberseguridad de Ontario 2026 y finalista de la categoría IBM del Sheridan Datathon.',
     h1: 'Competencias',
-    intro: 'Resultados en competencias contra el reloj, solo y en equipo. Aquí va lo esencial; cada una enlaza a la historia completa.',
+    intro: 'Competencias contra el reloj, solo y en equipo. Lo que me dejaron: encontrar la respuesta es la mitad del trabajo; explicarla bien es la otra mitad.',
+    post: 'Las dos, contadas en LinkedIn',
   },
 }[lang];
 const crumbs = [{ name: ui.breadcrumbHome, path: routes.home[lang] }, { name: ui.nav.competitions, path: routes.competitions[lang] }];
@@ -38,6 +42,7 @@ const crumbs = [{ name: ui.breadcrumbHome, path: routes.home[lang] }, { name: ui
       <div class="competitions">
         {site.awards.map((a) => <CompetitionCard award={a} lang={lang} />)}
       </div>
+      {post && <p class="more-link"><a href={post.url} target="_blank" rel="noopener">{c.post} →</a></p>}
     </div>
   </section>
 </BaseLayout>

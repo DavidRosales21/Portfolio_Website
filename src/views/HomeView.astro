@@ -1,5 +1,6 @@
 ---
-/** Home — copy from content/03-home.md (sections in the order of content/02-strategy.md §4). */
+/** Home — copy rewritten with David on 2026-11-17 (content/reescritura-2026-11-es.md): greeting first, three numbers,
+ *  "Latest" from his LinkedIn posts, then the featured project. Tone: short, first person, everyday Spanish. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StudiaScreens from '../components/StudiaScreens.astro';
 import Recommendations from '../components/Recommendations.astro';
@@ -8,7 +9,7 @@ import Backdrop from '../components/Backdrop.astro';
 import { site, emailHref } from '../config/site';
 import { routes, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { projectAlternates, ctfAlternates } from '../lib/pages';
+import { projectAlternates, ctfAlternates, fixnextAlternates } from '../lib/pages';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,74 +20,110 @@ const s = site.studia;
 const c = {
   en: {
     title: 'David Rosales — Software Developer · Sheridan CS Student',
-    description: 'Computer Science (Cloud Computing) student at Sheridan who designed and shipped studIA Notes. Available now for an internship or co-op, GTA or remote.',
-    sub: 'I designed the architecture of studIA Notes, an AI study app for Android and Windows, and built its server. Now I’m looking for a team to learn from.',
+    description: 'Computer Science student at Sheridan, near Toronto. Built studIA Notes, 2nd place at Ontario’s Cyber Security CTF 2026. Available now for an internship or co-op.',
+    h1: 'Hi, I’m David Rosales',
+    lead: 'I study Computer Science at Sheridan College, near Toronto. I already ship software, and I’m still learning.',
+    seek: 'I’m looking for my first internship or co-op. I can start now, in the GTA or remote.',
+    stats: [
+      ['2nd place', 'Ontario’s Cyber Security CTF 2026', ctfAlternates.en],
+      ['6th of 81', 'in that CTF’s individual round', ctfAlternates.en],
+      ['Finalist', 'Sheridan Datathon 2026, IBM track', fixnextAlternates.en],
+    ],
+    statsLabel: 'Results',
     featuredLabel: 'Featured project',
-    featuredH2: 'studIA Notes: from architecture to release',
-    featuredText: 'An AI study app for university students. I designed how it’s built, directed its AI-assisted development and built the server that keeps every API key out of the app.',
-    facts: ['Android + Windows', 'Own Node.js server', 'AI through the server'],
-    latestLabel: 'Latest · cybersecurity competition',
-    latestH2: '2nd place — Ontario’s Cyber Security CTF Challenge 2026',
-    latestText: 'An incident-response competition by the Government of Ontario and Google Mandiant. 6th of 81 on my own; 2nd overall with my team of five, on a presentation I built.',
+    featuredH2: 'studIA Notes',
+    featuredText: 'An AI study app, made for university students. It runs on Android and Windows.',
+    featuredPoints: ['I designed how it works inside', 'I built the server that talks to the AI, so no key ever ships inside the app', 'Today it’s in testing with real users'],
+    featuredCta: 'See how I built it',
     howH2: 'How I work',
     how: [
-      ['Structure first', 'I plan the architecture before the code, so the team rewrites less.'],
-      ['I own what I build', 'From the server to the API keys to the release: if it’s mine, I see it through.'],
-      ['AI with judgment', 'I direct AI tools and review what they write. I can explain every decision.'],
+      ['Blueprint first', 'Before I code, I think through how everything will work. That way the team redoes less.'],
+      ['I finish what I start', 'If something is mine, I see it through: from the server to the launch.'],
+      ['AI helps, I decide', 'I use AI to code, review what it writes and can explain every decision.'],
     ],
     stackH2: 'What I work with',
-    strongest: 'Strongest', also: 'Also built with', learning: 'Learning now',
-    learningNote: '(my program’s focus)',
-    eduH2: 'Early in my degree — that’s good news for you',
-    edu: 'Honours Bachelor of Computer Science (Cloud Computing), Sheridan College, 2025–2029. I graduate in April 2029, so there’s time to grow with your team.',
+    strongest: 'My strongest', also: 'I’ve also used', learning: 'I’m learning',
+    learningNote: '(my degree’s focus)',
+    eduH2: 'I’m early in my degree, and that works in your favour',
+    eduLead: 'I graduate in April 2029: plenty of time to grow with your team.',
+    edu: 'Honours Bachelor of Computer Science (Cloud Computing) · Sheridan College · 2025–2029',
     faqH2: 'Quick answers',
-    finalH2: 'Hiring an intern or co-op? Let’s talk.',
-    finalText: 'I reply to every message within one day.',
+    finalH2: 'Looking for someone for an internship or co-op? Let’s talk.',
+    finalText: 'I reply within one day.',
   },
   es: {
     title: 'David Rosales — Desarrollador de software · Sheridan',
-    description: 'Estudiante de Computer Science (Cloud Computing) en Sheridan que diseñó y publicó studIA Notes. Disponible ya para internship o co-op, GTA o remoto.',
-    sub: 'Diseñé la arquitectura de studIA Notes, una app de estudio con IA para Android y Windows, y construí su servidor. Ahora busco un equipo del que aprender.',
+    description: 'Estudiante de Ciencias de la Computación en Sheridan, cerca de Toronto. Creó studIA Notes y quedó 2.º en el CTF de Ontario 2026. Busca internship o co-op.',
+    h1: 'Hola, soy David Rosales',
+    lead: 'Estudio Ciencias de la Computación en Sheridan College, cerca de Toronto. Ya tengo software publicado, y sigo aprendiendo.',
+    seek: 'Busco mi primer internship o co-op. Puedo empezar ya, en el GTA o en remoto.',
+    stats: [
+      ['2.º lugar', 'CTF de ciberseguridad de Ontario 2026', ctfAlternates.es],
+      ['6.º de 81', 'en la ronda individual de ese CTF', ctfAlternates.es],
+      ['Finalista', 'Sheridan Datathon 2026, categoría IBM', fixnextAlternates.es],
+    ],
+    statsLabel: 'Resultados',
     featuredLabel: 'Proyecto destacado',
-    featuredH2: 'studIA Notes: de la arquitectura al lanzamiento',
-    featuredText: 'Una app de estudio con IA para universitarios. Diseñé cómo está construida, dirigí su desarrollo asistido por IA y construí el servidor que mantiene todas las API keys fuera de la app.',
-    facts: ['Android + Windows', 'Servidor propio en Node.js', 'IA a través del servidor'],
-    latestLabel: 'Lo último · competencia de ciberseguridad',
-    latestH2: '2.º lugar: Ontario’s Cyber Security CTF Challenge 2026',
-    latestText: 'Una competencia de respuesta a incidentes del Gobierno de Ontario y Google Mandiant. 6.º de 81 en lo individual; 2.º en la general con mi equipo de cinco, con una presentación que armé yo.',
+    featuredH2: 'studIA Notes',
+    featuredText: 'Una app para estudiar con IA, hecha para universitarios. Funciona en Android y Windows.',
+    featuredPoints: ['Diseñé cómo funciona por dentro', 'Programé el servidor que habla con la IA, para que ninguna clave vaya dentro de la app', 'Hoy está en pruebas con usuarios reales'],
+    featuredCta: 'Ver cómo la hice',
     howH2: 'Cómo trabajo',
     how: [
-      ['Primero la estructura', 'Pienso la arquitectura antes que el código, así el equipo rehace menos.'],
-      ['Me hago cargo', 'Del servidor a las API keys y al lanzamiento: si es mío, lo llevo hasta el final.'],
-      ['La IA, con criterio', 'Dirijo las herramientas de IA y reviso lo que escriben. Puedo explicar cada decisión.'],
+      ['Primero el plano', 'Antes de programar, pienso cómo va a funcionar todo. Así el equipo rehace menos.'],
+      ['Lo que empiezo, lo termino', 'Si algo es mío, lo llevo hasta el final: del servidor al lanzamiento.'],
+      ['La IA ayuda, yo decido', 'Uso IA para programar, reviso lo que escribe y puedo explicar cada decisión.'],
     ],
     stackH2: 'Con qué trabajo',
-    strongest: 'Lo que más domino', also: 'También he trabajado con', learning: 'Aprendiendo ahora',
-    learningNote: '(la especialidad de mi carrera)',
-    eduH2: 'Estoy empezando la carrera, y eso te conviene',
-    edu: 'Honours Bachelor of Computer Science (Cloud Computing), Sheridan College, 2025–2029. Me gradúo en abril de 2029, así que hay tiempo para crecer con tu equipo.',
-    faqH2: 'Respuestas rápidas',
-    finalH2: '¿Buscas intern o co-op? Hablemos.',
-    finalText: 'Respondo todos los mensajes en un día.',
+    strongest: 'Lo que mejor manejo', also: 'También he usado', learning: 'Estoy aprendiendo',
+    learningNote: '(es el énfasis de mi carrera)',
+    eduH2: 'Estoy empezando la carrera, y eso juega a tu favor',
+    eduLead: 'Me gradúo en abril de 2029: hay tiempo de sobra para crecer con tu equipo.',
+    edu: 'Honours Bachelor of Computer Science (Cloud Computing) · Sheridan College · 2025–2029',
+    faqH2: 'Preguntas rápidas',
+    finalH2: '¿Buscas a alguien para un internship o co-op? Hablemos.',
+    finalText: 'Te respondo en un día como máximo.',
   },
 }[lang];
 const faq = site.faq[lang].slice(0, 4);
+const posts = site.linkedinPosts;
 ---
 <BaseLayout lang={lang} title={c.title} description={c.description} alternates={routes.home} profile faq={faq}>
   <section class="hero section has-backdrop" data-track-location="hero">
     <Backdrop scene="dots" interactive />
     <div class="container stack" style="--stack-gap: var(--space-m)">
-      <h1>{p.name} <span class="h1-role">— {p.jobTitle[lang].toLowerCase()}</span></h1>
-      <p class="hero__role">{p.role[lang]} · {p.locationShort[lang]}</p>
-      <p class="hero__slogan">{p.slogan[lang]}</p>
-      <p class="lead">{c.sub}</p>
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+      <p class="hero__seek"><span class="status__dot" aria-hidden="true"></span>{c.seek}</p>
       <div class="cluster">
         <a class="btn btn--primary" href={routes.contact[lang]} data-track-cta={ui.ctaContact}>{ui.ctaContact} <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn--secondary" href={site.resumePdf[lang]} download>{ui.ctaResume}</a>
       </div>
-      <p class="status"><span class="status__dot" aria-hidden="true"></span>{ui.availability}</p>
+      <ul class="hero-stats" aria-label={c.statsLabel} data-track-section="hero_stats">
+        {c.stats.map(([big, small, href]) => (
+          <li><a href={href}><strong>{big}</strong><span>{small}</span></a></li>
+        ))}
+      </ul>
     </div>
   </section>
+
+  {posts.length > 0 && (
+    <section class="section section--latest" data-track-section="latest">
+      <div class="container stack" style="--stack-gap: var(--space-s)">
+        <h2 data-reveal>{ui.latest}</h2>
+        <ul class="latest-list">
+          {posts.map((post) => (
+            <li class="card card--link latest">
+              <p class="eyebrow">LinkedIn · {post.date[lang]}</p>
+              <h3><a href={post.url} target="_blank" rel="noopener">{post.title[lang]}</a></h3>
+              <p>{post.text[lang]}</p>
+              <p class="latest__more" aria-hidden="true">{ui.readPost} <span class="arrow">→</span></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <section class="section section--surface" data-track-section="featured_project">
     <div class="container feature">
@@ -94,23 +131,12 @@ const faq = site.faq[lang].slice(0, 4);
         <p class="eyebrow">{c.featuredLabel}</p>
         <h2 data-reveal>{c.featuredH2}</h2>
         <p>{c.featuredText}</p>
-        <ul class="facts">{c.facts.map((f) => <li>{f}</li>)}</ul>
-        <p class="note"><a href={s.url} target="_blank" rel="noopener">studianotes.com</a> · {s.playUrl ? <a href={s.playUrl} target="_blank" rel="noopener">Google Play</a> : ui.playSoon}</p>
-        <p><a class="btn btn--primary" href={projectAlternates[lang]} data-track-cta={ui.readCase}>{ui.readCase} <span class="arrow" aria-hidden="true">→</span></a></p>
+        <ul class="points">{c.featuredPoints.map((x) => <li>{x}</li>)}</ul>
+        <p><a class="btn btn--primary" href={projectAlternates[lang]} data-track-cta={c.featuredCta}>{c.featuredCta} <span class="arrow" aria-hidden="true">→</span></a></p>
+        <p class="note"><a href={s.url} target="_blank" rel="noopener">studianotes.com</a> · {s.playUrl ? <a href={s.playUrl} target="_blank" rel="noopener">Google Play</a> : ui.playSoonShort}</p>
         <p class="note more-link"><a href={`${routes.projects[lang]}#coming-soon`}>{ui.comingSoonLink}</a></p>
       </div>
       <StudiaScreens lang={lang} shots={['library', 'study']} />
-    </div>
-  </section>
-
-  <section class="section section--latest" data-track-section="latest_award">
-    <div class="container">
-      <article class="card card--link latest">
-        <p class="eyebrow">{c.latestLabel}</p>
-        <h2><a href={ctfAlternates[lang]}>{c.latestH2}</a></h2>
-        <p>{c.latestText}</p>
-        <p class="latest__more" aria-hidden="true">{ui.readStory} <span class="arrow">→</span></p>
-      </article>
     </div>
   </section>
 
@@ -137,6 +163,7 @@ const faq = site.faq[lang].slice(0, 4);
   <section class="section" data-track-section="education">
     <div class="container stack">
       <h2 data-reveal>{c.eduH2}</h2>
+      <p class="lead">{c.eduLead}</p>
       <p>{c.edu}</p>
       <p>{site.languages[lang]}</p>
     </div>

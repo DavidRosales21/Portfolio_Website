@@ -7,6 +7,7 @@
  * Motion (brand.css + scripts/blueprint.ts): lines draw in, chips fade in, teal pulses travel app → server → AI.
  */
 import type { Lang } from '../i18n/routes';
+import More from './More.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,11 +21,11 @@ const c = {
     chipApp: ['page text · images', 'transcripts'], chipAi: ['API key stays here'], chipPlay: ['validate purchase'], chipMail: ['emails'],
     ai: 'OpenAI API', play: 'Google Play Billing', mail: 'Resend',
     items: [
-      ['app', 'Flutter app', 'One codebase for Android and Windows. Notebooks are stored on the device, and core features work offline.'],
-      ['server', 'Node.js server', 'Receives only what the AI needs, adds the API key, calls the provider and returns the result. Also validates purchases and serves the website.'],
-      ['ai', 'OpenAI API', 'Generates summaries, quizzes, flashcards and answers from the student’s own pages. Called only from the server.'],
-      ['play', 'Google Play Billing', 'Purchases are confirmed on the server, never decided by the app alone.'],
-      ['mail db', 'Resend + SQLite', 'Transactional emails, and the forms and admin data the server keeps.'],
+      ['app', 'Flutter app', 'One codebase for Android and Windows. Notebooks stay on the device, and the core works offline.'],
+      ['server', 'Node.js server', 'Gets only what the AI needs, adds the key, calls the provider and sends back the result. It also confirms payments and serves the website.'],
+      ['ai', 'OpenAI API', 'Makes summaries, quizzes, flashcards and answers from the student’s own pages. Only the server calls it.'],
+      ['play', 'Google Play Billing', 'Payments are confirmed on the server; the app never decides on its own.'],
+      ['mail db', 'Resend + SQLite', 'Automatic emails, and the forms and admin data the server keeps.'],
     ],
   },
   es: {
@@ -36,11 +37,11 @@ const c = {
     chipApp: ['texto · imágenes', 'transcripciones'], chipAi: ['API key: solo aquí'], chipPlay: ['validar compra'], chipMail: ['emails'],
     ai: 'OpenAI API', play: 'Google Play Billing', mail: 'Resend',
     items: [
-      ['app', 'App Flutter', 'Un solo código para Android y Windows. Los cuadernos se guardan en el dispositivo y lo principal funciona sin conexión.'],
-      ['server', 'Servidor Node.js', 'Recibe solo lo que la IA necesita, añade la API key, llama al proveedor y devuelve el resultado. También valida las compras y sirve la web.'],
-      ['ai', 'OpenAI API', 'Genera resúmenes, cuestionarios, fichas y respuestas a partir de las páginas del propio estudiante. Solo la llama el servidor.'],
-      ['play', 'Google Play Billing', 'Las compras se confirman en el servidor; la app nunca lo decide sola.'],
-      ['mail db', 'Resend + SQLite', 'Emails transaccionales, y los formularios y datos de administración que guarda el servidor.'],
+      ['app', 'App Flutter', 'Un solo código para Android y Windows. Los cuadernos se guardan en el dispositivo y lo principal funciona sin internet.'],
+      ['server', 'Servidor Node.js', 'Recibe solo lo que la IA necesita, le agrega la clave, llama al proveedor y devuelve el resultado. También confirma los pagos y sirve la web.'],
+      ['ai', 'OpenAI API', 'Saca resúmenes, cuestionarios, fichas y respuestas de las páginas del propio estudiante. Solo la llama el servidor.'],
+      ['play', 'Google Play Billing', 'Los pagos se confirman en el servidor; la app nunca lo decide sola.'],
+      ['mail db', 'Resend + SQLite', 'Correos automáticos, y los formularios y datos de administración que guarda el servidor.'],
     ],
   },
 }[lang];
@@ -156,7 +157,9 @@ const tallChips = [chip(170, 191, c.chipApp), chip(88, 506, twoLines(c.chipAi)),
   </svg>
 
   <figcaption class="visually-hidden">{c.title}</figcaption>
-  <dl class="arch__legend">
-    {c.items.map(([key, term, text]) => (<div data-arch-key={key}><dt>{term}</dt><dd>{text}</dd></div>))}
-  </dl>
+  <More lang={lang} label={lang === 'es' ? 'Las 5 piezas' : 'The 5 pieces'}>
+    <dl class="arch__legend">
+      {c.items.map(([key, term, text]) => (<div data-arch-key={key}><dt>{term}</dt><dd>{text}</dd></div>))}
+    </dl>
+  </More>
 </figure>

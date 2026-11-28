@@ -383,3 +383,76 @@ h1 { view-transition-name: page-title; }
   .model__row { gap: var(--space-2xs); }
   .model__name { font-size: var(--step--1); }
 }
+
+/* ---- Short first, long second (More.astro + .points) ----
+   Sections open with short phrases; the full paragraphs wait behind "Read more". */
+.points { list-style: none; padding: 0; display: grid; gap: var(--space-2xs); }
+.points li { position: relative; padding-left: 1.4em; font-size: var(--step-0); font-weight: 500; line-height: 1.4; }
+.points li::before { content: '→' / ''; position: absolute; left: 0; font-family: var(--font-mono); color: var(--color-primary); font-weight: 400; }
+.points strong { color: var(--color-text); }
+.more summary {
+  list-style: none; display: inline-flex; align-items: center; gap: var(--space-2xs);
+  min-height: 44px; cursor: pointer; font-family: var(--font-mono); font-size: var(--step-0);
+  color: var(--color-primary); border-radius: var(--radius-s);
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: '+' / ''; display: inline-block; transition: transform var(--duration-base) var(--ease-out); }
+.more[open] summary::before { transform: rotate(45deg); }
+@media (hover: hover) { .more summary:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+.more summary:active { opacity: 0.7; }
+.more__body { padding-bottom: var(--space-xs); }
+.card .more summary { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .more summary::before { transition: none; } }
+
+/* ---- 2026-11-17 rewrite (content/reescritura-2026-11-es.md): greeting hero, three numbers, "Latest", real photos ---- */
+.hero__seek { display: flex; align-items: baseline; gap: var(--space-2xs); font-weight: 500; max-width: 52ch; }
+.hero__seek .status__dot { display: inline-block; border-radius: 50%; transform: translateY(-0.1em); }
+
+/* Three numbers under the hero CTAs (like a scoreboard): each links to its story */
+.hero-stats { list-style: none; padding: 0; margin: var(--space-s) 0 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 52rem; }
+.hero-stats a { display: grid; gap: 0.2rem; min-height: 44px; padding: var(--space-2xs) var(--space-s); border-left: 2px solid var(--color-primary); color: var(--color-text); text-decoration: none; }
+.hero-stats strong { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.hero-stats span { font-size: var(--step--1); color: var(--color-text-muted); }
+.hero-stats a:focus-visible strong { color: var(--color-primary); }
+@media (hover: hover) { .hero-stats a:hover strong { color: var(--color-primary); } }
+@media (max-width: 40rem) {
+  .hero-stats { grid-template-columns: 1fr; gap: var(--space-2xs); }
+  .hero-stats a { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; column-gap: var(--space-xs); }
+  .hero-stats strong { font-size: var(--step-1); }
+}
+
+/* "Latest": one compact card per LinkedIn post */
+.latest-list { list-style: none; padding: 0; display: grid; gap: var(--space-s); }
+.latest h3 { font-size: var(--step-2); letter-spacing: -0.02em; }
+
+/* Result pill on project cards ("Finalist · IBM track") */
+.badge {
+  display: inline-flex; width: fit-content; align-items: center; padding: 0.2rem 0.65rem; border: 1px solid var(--color-primary);
+  border-radius: 999px; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary);
+}
+
+/* Real photos (Photo.astro): same frame as the screenshots, natural aspect ratio, space reserved */
+.photo { display: grid; gap: var(--space-2xs); margin: 0; }
+.photo__frame { aspect-ratio: var(--photo-ar); border: 1px solid var(--color-border-strong); border-radius: 14px; padding: 5px; background: var(--color-bg); }
+.photo__frame picture { display: block; height: 100%; overflow: hidden; border-radius: 9px; }
+.photo__frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+.photo--inline { max-width: 27.5rem; }
+
+/* Case/competition header with a photo: text + photo side by side on large screens, facts below */
+.case-head { display: grid; gap: var(--space-l); }
+@media (min-width: 64rem) {
+  .case-head { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; column-gap: var(--space-xl); }
+  .case-head__facts { grid-column: 1 / -1; }
+}
+
+/* CTF proof: certificate + badge at the same height (columns in their aspect ratios) */
+.evidence { display: grid; gap: var(--space-m); align-items: start; }
+@media (min-width: 48rem) { .evidence { grid-template-columns: 1.367fr 0.667fr; } }
+@media (max-width: 47.99rem) { .evidence .photo:last-child { max-width: 15rem; } }
+
+/* Competition cards: the event badge as a small photo on the right */
+.competition { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-s); }
+.competition__body { display: grid; gap: var(--space-2xs); align-content: start; }
+.competition__badge { width: clamp(4.5rem, 16vw, 7.5rem); aspect-ratio: 2 / 3; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-m); }
+.competition__badge picture { display: block; height: 100%; }
+.competition__badge img { width: 100%; height: 100%; object-fit: cover; }

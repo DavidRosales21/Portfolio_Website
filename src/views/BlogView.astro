@@ -14,7 +14,7 @@ const { lang } = Astro.props;
 const ui = t(lang);
 const c = {
   en: { title: 'Build notes — David Rosales, software developer blog', description: 'Short build notes by David Rosales on software architecture, AI-assisted development and learning cloud computing, starting with studIA Notes.', h1: 'Build notes' },
-  es: { title: 'Notas de construcción — Blog de David Rosales', description: 'Notas breves de David Rosales sobre arquitectura de software, desarrollo asistido por IA y su aprendizaje en cloud computing, empezando por studIA Notes.', h1: 'Notas de construcción' },
+  es: { title: 'Notas de construcción — Blog de David Rosales', description: 'Notas cortas de David Rosales sobre arquitectura de software, programar con IA y lo que aprende de cloud computing, empezando por studIA Notes.', h1: 'Notas de construcción' },
 }[lang];
 ---
 <BaseLayout lang={lang} title={c.title} description={c.description} alternates={routes.blog} noindex={!blogLive(lang)}>

@@ -1,23 +1,39 @@
 ---
-/** A competition in short: kind + date, event, result, one sentence, 3 key facts, link to the full story.
+/** A competition in short: kind + date, event, result, one sentence, key facts, link to the full story,
+ *  and the event badge as a small photo (2026-11-17: CTF summit badge, GDG Datathon badge — no teammates in them).
  *  Used by the Competitions page. Data: site.ts → awards. */
+import { Picture } from 'astro:assets';
 import type { Award } from '../config/site';
 import type { Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { awardHref } from '../lib/pages';
+import ctfBadge from '../assets/competitions/ctf-badge.jpg';
+import gdgBadge from '../assets/competitions/datathon-badge-gdg.jpg';
 
 interface Props { award: Award; lang: Lang; headingLevel?: 'h2' | 'h3' }
 const { award: a, lang, headingLevel = 'h2' } = Astro.props;
 const ui = t(lang);
 const H = headingLevel;
 const more = a.id === 'ctf' ? ui.readStory : ui.readCase;
+const badges = {
+  ctf: { src: ctfBadge, alt: { en: 'David Rosales’s student badge for Ontario’s 2026 Cyber Security Summit, Sheridan College', es: 'El gafete de estudiante de David Rosales para Ontario’s 2026 Cyber Security Summit, Sheridan College' } },
+  datathon: { src: gdgBadge, alt: { en: 'Sheridan Datathon 2026 badge, Google Developer Group Sheridan College', es: 'Gafete del Sheridan Datathon 2026, Google Developer Group Sheridan College' } },
+};
+const badge = badges[a.id];
 ---
 <article class="card card--link competition" data-track-section={`competition_${a.id}`}>
-  <p class="eyebrow">{a.kind[lang]} · {a.dates[lang]}</p>
-  <H class="competition__title"><a href={awardHref(a.id, lang)}>{a.event}</a></H>
-  <p class="competition__result">{a.title[lang]}</p>
-  <p>{a.summary[lang]}</p>
-  <ul class="competition__facts">{a.highlights[lang].map((h) => <li>{h}</li>)}</ul>
-  <p class="note">{a.org[lang]} · {a.team[lang]}</p>
-  <p class="card__more" aria-hidden="true">{more} <span class="arrow">→</span></p>
+  <div class="competition__body">
+    <p class="eyebrow">{a.kind[lang]} · {a.dates[lang]}</p>
+    <H class="competition__title"><a href={awardHref(a.id, lang)}>{a.event}</a></H>
+    <p class="competition__result">{a.title[lang]}</p>
+    <p>{a.summary[lang]}</p>
+    <ul class="competition__facts">{a.highlights[lang].map((h) => <li>{h}</li>)}</ul>
+    <p class="note">{a.org[lang]} · {a.team[lang]}</p>
+    <p class="card__more" aria-hidden="true">{more} <span class="arrow">→</span></p>
+  </div>
+  {badge && (
+    <div class="competition__badge media">
+      <Picture src={badge.src} alt={badge.alt[lang]} formats={['avif', 'webp']} widths={[160, 240]} sizes="(min-width: 64rem) 7.5rem, 6rem" loading="lazy" decoding="async" />
+    </div>
+  )}
 </article>

@@ -1,0 +1,526 @@
+---
+/**
+ * CULT17545GD — Final Project (Route 2 · Make it · Option A). Built 2026-11-28.
+ * UNLISTED class page: standalone (no portfolio header/footer), noindex + nofollow, not in lib/pages.ts,
+ * so it stays out of the sitemap, llms.txt, the AI portfolio files and every menu. Only people with the link find it.
+ * Copy: C:\Users\David\claude\creativity\final-project-content.md (David's text — do not edit the body words;
+ * the website body is ~793 words, captions/labels are extra).
+ */
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import instrumentLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import '../../styles/fonts.css';
+import { site } from '../../config/site';
+
+const path = '/cult17545-final-project/';
+const canonical = new URL(path, site.url).href;
+const title = 'Clearing the Mechanical Floor — CULT17545 Final Project';
+const description = 'How AI is moving creative work from building to deciding, traced through one project: studIA. Final project for CULT17545GD, Sheridan College.';
+
+// Same policy as BaseLayout (GitHub Pages can't send headers), minus the analytics domains this page never loads.
+const csp = import.meta.env.PROD
+  ? ["default-src 'self'", "script-src 'self' 'unsafe-inline'", "img-src 'self' data:", "style-src 'self' 'unsafe-inline'",
+     "font-src 'self' data:", "connect-src 'self'", "form-action 'none'", "base-uri 'self'", "object-src 'none'"].join('; ')
+  : '';
+
+// The "mechanical floor": the work AI took over (words from the text), plus the two tiles that stay.
+const floor = [
+  'environments', 'frameworks', 'boilerplate', 'scaffolding', 'npm install', 'repetitive code',
+  'KEEP:what should it do?', 'fixing errors', 'config files', 'build scripts', 'type errors', 'auth flow',
+  'database migrations', 'KEEP:is it worth building?', 'deploy pipeline', 'CORS', 'env variables', 'API wiring',
+].map((label, i) => ({
+  keep: label.startsWith('KEEP:'),
+  label: label.replace('KEEP:', ''),
+  order: (i * 7) % 18,            // scrambled fall order
+  rot: ((i * 37) % 21) - 10,      // −10…10 deg
+  phone: i < 12,                  // phones show the first 12
+}));
+
+const lenses = [
+  { id: 'person', n: '01', lens: 'Person' },
+  { id: 'process', n: '02', lens: 'Process' },
+  { id: 'product', n: '03', lens: 'Product' },
+  { id: 'press', n: '04', lens: 'Press' },
+  { id: 'closing', n: '05', lens: 'Closing' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {csp && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F2EEE6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="David Rosales" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Clearing the Mechanical Floor" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og-default.png', site.url).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={instrumentLatin} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Honour the theme chosen on davidrosales.tech (same localStorage key); otherwise the system setting.
+      (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top">
+      <a class="top__home" href="/">David Rosales</a>
+      <span class="top__course">CULT17545GD · Final Project</span>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <div class="hero__text">
+        <p class="kicker">Option A · AI and the future of human creativity</p>
+        <h1 id="title">Clearing the Mechanical Floor</h1>
+        <p class="hero__sub">How AI is moving creative work from building to deciding — and what that looked like for studIA</p>
+        <p class="hero__meta">David Rosales · Sheridan College · Route 2, Make it · November 2026</p>
+      </div>
+      <div class="floor" aria-hidden="true">
+        <div class="floor__grid">
+          {floor.map((t) => (
+            <span
+              class:list={['tile', { 'tile--keep': t.keep, 'tile--wide': !t.phone }]}
+              style={`--o:${t.order};--rot:${t.rot}deg`}
+            >{t.label}</span>
+          ))}
+        </div>
+        <p class="floor__hint">Scroll — the floor clears</p>
+      </div>
+    </section>
+
+    <nav class="lenses" aria-label="On this page" data-toc>
+      <ol>
+        {lenses.map((l) => (
+          <li><a href={`#${l.id}`} data-lens={l.id}><span class="lenses__n">{l.n}</span> {l.lens}</a></li>
+        ))}
+      </ol>
+      <span class="lenses__progress" aria-hidden="true"></span>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <p class="intro">This page follows one creative project through the four lenses this course uses to study creativity — person, process, product, and press (Rhodes, 1961) — because studIA is a small enough case to actually trace end to end.</p>
+
+      <section class="chapter" id="person" aria-labelledby="h-person">
+        <p class="chapter__label"><span>01</span> Lens · Person</p>
+        <div class="chapter__body">
+          <h2 id="h-person">The Problem Worth Having</h2>
+          <p>I kept hitting the same wall. Every study app I tried did something adjacent to what I needed, but never the thing itself — turning my own notes into something I could actually prepare with. So I decided to build it myself: studIA, a tool that uses AI to process a student’s notes and turn them into material they can study from, with the friction sanded off everywhere else.</p>
+          <p class="beat">The idea was simple. Having it was not the hard part.</p>
+          <p>The hard part, historically, has been everything between having an idea like that and holding a working product — the part nobody romanticizes: environments, frameworks, boilerplate, the hundred small decisions that have nothing to do with the idea and everything to do with getting software to run at all.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="process" aria-labelledby="h-process">
+        <p class="chapter__label"><span>02</span> Lens · Process</p>
+        <div class="chapter__body">
+          <h2 id="h-process">The Collapsed Timeline</h2>
+          <p>That “everything between” is where AI changed the equation for me. Sawyer (2012) frames the honest version of human–AI creative work as augmentation, not replacement: the machine supplies a starting point — speed, scale, a draft to react to — while the person keeps problem-finding and selection, deciding which output is worth keeping and why. Building studIA matched that description closely. An AI collaborator handled the mechanical layer — scaffolding, repetitive code, fixing errors, translating a decision into working implementation — while I stayed on the decisions that actually needed me: what the app should do, what a student actually needs mid-exam-week, which shortcut was a convenience and which one was a compromise.</p>
+          <p>Boden (2004) separates combinational creativity, recombining familiar elements in unfamiliar ways, from the transformational kind that changes the space itself. Generating code from a known pattern is combinational work, and it is exactly what a model is fast at. Deciding studIA should exist, and what it should refuse to be, was not. A project that would plausibly have taken one person months or years to build alone — alone with the boilerplate, not alone with the idea — took weeks.</p>
+
+          <figure class="timeline">
+            <div class="track">
+              <p class="track__head"><span>Alone with the boilerplate</span><span class="track__time">months – years</span></p>
+              <div class="bar" aria-hidden="true">
+                <span class="seg seg--mech"><span>mechanical layer</span></span>
+                <span class="seg seg--dec"><span>decisions</span></span>
+              </div>
+            </div>
+            <div class="track track--after">
+              <p class="track__head"><span>With an AI collaborator</span><span class="track__time">weeks</span></p>
+              <div class="bar" aria-hidden="true">
+                <span class="seg seg--mech"></span>
+                <span class="seg seg--dec"><span>decisions</span></span>
+              </div>
+            </div>
+            <figcaption>Illustrative, not to scale. The decisions block is the same size in both rows; only the floor under it shrank.</figcaption>
+          </figure>
+
+          <p class="beat">The idea didn’t get easier. The distance between having it and shipping it did.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="product" aria-labelledby="h-product">
+        <p class="chapter__label"><span>03</span> Lens · Product</p>
+        <div class="chapter__body">
+          <h2 id="h-product">What’s Left When Making Is Cheap</h2>
+          <p>This has a sharper edge once you generalize it past one app. Simonton (2012) defines creativity multiplicatively: C = N × U × S — novelty, usefulness, and surprise, multiplied rather than added, so that a product scoring zero on any one of them scores zero overall, however strong the other two are.</p>
+
+          <figure class="formula" data-formula>
+            <p class="formula__eq" aria-hidden="true">C = <b data-sym="n">N</b> × <b data-sym="u">U</b> × <b data-sym="s">S</b></p>
+            <div class="formula__sliders">
+              <label><span>Novelty <b>N</b></span><input type="range" min="0" max="10" step="1" value="8" data-term="n" /><output data-show="n">0.8</output></label>
+              <label><span>Usefulness <b>U</b></span><input type="range" min="0" max="10" step="1" value="9" data-term="u" /><output data-show="u">0.9</output></label>
+              <label><span>Surprise <b>S</b></span><input type="range" min="0" max="10" step="1" value="0" data-term="s" /><output data-show="s">0.0</output></label>
+            </div>
+            <div class="formula__result">
+              <p><span class="formula__k">Multiplied (Simonton)</span><output class="formula__c" data-show="c">0.00</output></p>
+              <div class="meter" aria-hidden="true"><span data-meter="c" style="--v:0"></span></div>
+              <p><span class="formula__k">If you added them instead</span><output class="formula__avg" data-show="avg">0.57</output></p>
+              <div class="meter meter--muted" aria-hidden="true"><span data-meter="avg" style="--v:0.57"></span></div>
+            </div>
+            <div class="formula__presets">
+              <button type="button" data-preset="8,9,0">A competent template site</button>
+              <button type="button" data-preset="8,9,7">The same site, with a point of view</button>
+            </div>
+            <figcaption>Try it: drop any one term to zero. Scores run from 0 to 1.</figcaption>
+          </figure>
+
+          <p>A website used to be hard enough to build that novelty and usefulness were themselves the achievement; just getting something functional online was the creative act. AI-assisted builders have made competent, working, reasonably original sites close to free. N and U are cheap now. What Simonton’s formula makes visible is that cheapening two of the three terms doesn’t lower the bar for a product to count as creative — it moves the entire bar onto the third term. Surprise is the one AI is worst at manufacturing on demand, because it has to come from a point of view a template doesn’t have.</p>
+          <p>That is the version of my original argument I actually believe: it isn’t that AI is making creative products disappear by making them generic. It’s that AI has quietly stopped selling novelty and usefulness as rare goods, so a product that offers neither surprise nor a real point of view has nowhere left to hide.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="press" aria-labelledby="h-press">
+        <p class="chapter__label"><span>04</span> Lens · Press</p>
+        <div class="chapter__body">
+          <h2 id="h-press">The Bar Moves, It Doesn’t Disappear</h2>
+          <p>None of this is only a classroom argument. The World Economic Forum (2025) puts creative thinking fourth among the skills employers say they need most right now, and fourth again among those growing fastest through 2030 — a ranking published the same years execution got radically cheaper, not despite it.</p>
+
+          <figure class="stats">
+            <div class="stat"><p class="stat__n">4<sup>th</sup></p><p class="stat__t">Creative thinking, among the skills employers say they need most</p></div>
+            <div class="stat"><p class="stat__n">4<sup>th</sup></p><p class="stat__t">Creative thinking, among the skills growing fastest through 2030</p></div>
+            <figcaption>Source: World Economic Forum, <cite>Future of Jobs Report 2025</cite>.</figcaption>
+          </figure>
+
+          <p>That is the field, in the course’s sense of the word, already repricing what it rewards. When the mechanical floor drops out, employers aren’t asking for less judgment; they’re asking for more of it, because judgment is the part that didn’t just get automated.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="closing" aria-labelledby="h-closing">
+        <p class="chapter__label"><span>05</span> Closing</p>
+        <div class="chapter__body">
+          <h2 id="h-closing">Closing</h2>
+          <p>In computer science specifically, this is the honest shape of the shift: AI is lowering the technical requirements that used to gate who got to build anything at all. That gate used to do a lot of the filtering for us — most ideas never became products simply because their owner couldn’t also become a backend engineer in their spare time. studIA exists because that particular gate got cheaper to pass through, not because the idea itself got better.</p>
+
+          <figure class="gates">
+            <div class="gate gate--open">
+              <p class="gate__tag">Gate 1 · cheaper to pass</p>
+              <p class="gate__q">Can the person with the idea also build the software?</p>
+            </div>
+            <div class="gate gate--stand">
+              <p class="gate__tag">Gate 2 · still standing</p>
+              <p class="gate__q">Does this deserve to exist, and what should it actually do?</p>
+            </div>
+          </figure>
+
+          <p>The gate that is left — does this deserve to exist, and what should it actually do — was always the creative one. AI didn’t close that gate.</p>
+          <p class="last">It’s the only one still standing.</p>
+        </div>
+      </section>
+
+      <section class="appendix" id="statement" aria-labelledby="h-statement">
+        <p class="appendix__label">Artist’s Statement · separate from the website body</p>
+        <h2 id="h-statement">Artist’s Statement</h2>
+        <p>This project started from a working theory I wanted to test against my own experience: that AI’s biggest effect on creativity in computer science isn’t making ideas better, it’s making the distance between an idea and a working product shorter. studIA, a tool I built that uses AI to turn a student’s own notes into study material, was the test case. I chose it over a more abstract essay topic because I had primary-source access to exactly the evidence the course keeps asking for — not a secondhand account of someone else’s creative process, but my own notes on what changed between “I wish this app existed” and “it exists.”</p>
+        <p>What I learned matches the course’s structuring concepts more cleanly than I expected going in. Rhodes’s (1961) four P’s — person, process, product, press — turned out to be the right tool for separating what actually changed. The person (me, the motivation, the unmet need) didn’t change. The product’s bar, per Simonton’s (2012) C = N × U × S, moved once novelty and usefulness stopped being scarce. What changed most visibly was the process: Sawyer’s (2012) augmentation framing — the machine handling speed and scale, the person keeping problem-finding and selection — described my actual workflow with studIA better than I expected an assigned reading to.</p>
+        <p>The hardest thing to get right was resisting the easy, more dramatic claim that AI “replaces” creativity, because that’s not what I experienced and it’s not what the research supports. The interesting claim, the one I kept the website narrow enough to actually argue, is the quieter one: AI is collapsing execution time, and in doing so it is relocating where creative judgment has to happen — earlier, into the idea and the decisions around it, rather than into surviving the build. That is also, I think, the honest answer to this course’s running question about creativity and institutions: the constraint that used to filter ideas by whether their owner could also write the code is loosening, and what is left to filter ideas is just whether they’re worth building.</p>
+      </section>
+
+      <section class="appendix" id="references" aria-labelledby="h-refs">
+        <h2 id="h-refs">References</h2>
+        <ul class="refs">
+          <li>Boden, M. A. (2004). <i>The creative mind: Myths and mechanisms</i> (2nd ed.). Routledge.</li>
+          <li>Rhodes, M. (1961). An analysis of creativity. <i>The Phi Delta Kappan, 42</i>(7), 305–310.</li>
+          <li>Sawyer, R. K. (2012). <i>Explaining creativity: The science of human innovation</i> (2nd ed.). Oxford University Press.</li>
+          <li>Simonton, D. K. (2012). Taking the U.S. Patent Office criteria seriously: A quantitative three-criterion creativity definition and its implications. <i>Creativity Research Journal, 24</i>(2–3), 97–106.</li>
+          <li>World Economic Forum. (2025). <i>Future of jobs report 2025: Skills outlook.</i> World Economic Forum.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>CULT17545GD — Introduction to Studies in Creativity · Sheridan College</p>
+      <p>David Rosales, 2026 · <a href="/">davidrosales.tech</a> · <a href="#title">Back to top</a></p>
+    </footer>
+
+    <script>
+      // Formula: C = N × U × S (0–1 each), next to the plain average for contrast.
+      const fig = document.querySelector<HTMLElement>('[data-formula]');
+      if (fig) {
+        const inputs = [...fig.querySelectorAll<HTMLInputElement>('input[data-term]')];
+        const show = (k: string, v: string) => fig.querySelectorAll(`[data-show="${k}"]`).forEach((o) => (o.textContent = v));
+        const meter = (k: string, v: number) => fig.querySelector<HTMLElement>(`[data-meter="${k}"]`)?.style.setProperty('--v', String(v));
+        const update = () => {
+          const [n, u, s] = inputs.map((i) => Number(i.value) / 10);
+          inputs.forEach((i) => show(i.dataset.term!, (Number(i.value) / 10).toFixed(1)));
+          const c = n * u * s, avg = (n + u + s) / 3;
+          show('c', c.toFixed(2)); show('avg', avg.toFixed(2));
+          meter('c', c); meter('avg', avg);
+          fig.dataset.zero = String(c === 0);
+          inputs.forEach((i) => fig.querySelector(`[data-sym="${i.dataset.term}"]`)?.classList.toggle('is-zero', i.value === '0'));
+        };
+        inputs.forEach((i) => i.addEventListener('input', update));
+        fig.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) =>
+          b.addEventListener('click', () => {
+            b.dataset.preset!.split(',').forEach((v, k) => (inputs[k].value = v));
+            update();
+          }),
+        );
+        update();
+      }
+
+      // "On this page": mark the lens being read.
+      const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-lens]')].map((a) => [a.dataset.lens!, a]));
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((a, id) => (id === e.target.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+        }),
+        { rootMargin: '-40% 0px -55% 0px' },
+      );
+      links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #F2EEE6; --surface: #FBF9F5; --ink: #17140F; --muted: #5A5448; --line: #D9D2C4; --line-strong: #8C8474;
+    --accent: #B83A12; --accent-soft: rgb(184 58 18 / 0.12); --on-accent: #FFFFFF; --hatch: rgb(23 20 15 / 0.16);
+    --sans: 'Instrument Sans Variable', 'Instrument Sans Fallback', system-ui, sans-serif;
+    --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+    --measure: 40rem;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --bg: #15130F; --surface: #1E1B16; --ink: #EEE8DC; --muted: #A89F8E; --line: #3A342A; --line-strong: #7A715F;
+      --accent: #FF8A5B; --accent-soft: rgb(255 138 91 / 0.14); --on-accent: #15130F; --hatch: rgb(238 232 220 / 0.18);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme='dark'] {
+    --bg: #15130F; --surface: #1E1B16; --ink: #EEE8DC; --muted: #A89F8E; --line: #3A342A; --line-strong: #7A715F;
+    --accent: #FF8A5B; --accent-soft: rgb(255 138 91 / 0.14); --on-accent: #15130F; --hatch: rgb(238 232 220 / 0.18);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem) / 1.68 var(--sans);
+    overflow-x: clip;
+  }
+  h1, h2, p, figure, ol, ul { margin: 0; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  main:focus { outline: none; }
+
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: 0.75rem 1rem; background: var(--ink); color: var(--bg); }
+  .skip:focus { top: 1rem; }
+
+  /* ---------- Top bar ---------- */
+  .top {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    padding: 0.5rem clamp(1.25rem, 4vw, 3rem);
+    font: 500 0.875rem/1.4 var(--mono); color: var(--muted); letter-spacing: 0.02em;
+  }
+  .top__home { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink); }
+  @media (hover: hover) { .top__home:hover { text-decoration: underline; } }
+
+  /* ---------- Hero + the floor ---------- */
+  .hero {
+    min-height: calc(100dvh - 3.5rem);
+    display: grid; grid-template-rows: auto 1fr; gap: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+  }
+  .hero__text { max-width: 62rem; }
+  .kicker { font: 500 0.875rem/1.4 var(--mono); color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem; }
+  h1 {
+    font-weight: 650; font-size: clamp(2.6rem, 1.2rem + 6.6vw, 7rem); line-height: 0.95; letter-spacing: -0.045em;
+    text-wrap: balance; max-width: 11ch;
+  }
+  .hero__sub { margin-top: 1.25rem; max-width: 34rem; font-size: clamp(1.125rem, 1rem + 0.6vw, 1.45rem); line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+  .hero__meta { margin-top: 1.25rem; font: 0.875rem/1.5 var(--mono); color: var(--muted); }
+
+  .floor { align-self: end; perspective: 900px; }
+  .floor__grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 44%), 1fr)); gap: 0.5rem;
+    transform: rotateX(22deg); transform-origin: 50% 100%;
+  }
+  .tile {
+    position: relative; display: flex; align-items: center; min-height: 3rem; padding: 0.5rem 0.75rem;
+    border: 1px solid var(--line); background: var(--surface);
+    font: 500 0.875rem/1.25 var(--mono); color: var(--muted);
+  }
+  .tile--keep { border-color: var(--accent); color: var(--ink); font-weight: 650; }
+  .tile--keep::before { content: ''; position: absolute; inset: 0; background: var(--accent-soft); opacity: 0.35; }
+  .floor__hint { margin-top: 1rem; font: 0.875rem/1.4 var(--mono); color: var(--muted); text-align: center; }
+  @media (max-width: 47.99rem) { .tile--wide { display: none; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .tile:not(.tile--keep) {
+        animation: tile-fall linear both; animation-timeline: scroll(root);
+        animation-range: calc(var(--o) * 14px) calc(var(--o) * 14px + 220px);
+      }
+      .tile--keep::before { animation: keep-light linear both; animation-timeline: scroll(root); animation-range: 120px 420px; }
+      .floor__hint { animation: fade-out linear both; animation-timeline: scroll(root); animation-range: 0 120px; }
+    }
+  }
+  @keyframes tile-fall { to { transform: translateY(9rem) rotate(var(--rot)); opacity: 0; } }
+  @keyframes keep-light { to { opacity: 1; } }
+  @keyframes fade-out { to { opacity: 0; } }
+
+  /* ---------- "On this page" (the four lenses) ---------- */
+  .lenses {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px);
+    border-block: 1px solid var(--line);
+  }
+  .lenses ol {
+    display: flex; justify-content: safe center; gap: clamp(0rem, 2vw, 2rem); list-style: none; padding: 0 0.5rem;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .lenses a {
+    display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 0.5rem;
+    font: 500 0.875rem/1 var(--mono); color: var(--muted); text-decoration: none; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .lenses a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
+  @media (hover: hover) { .lenses a:hover { color: var(--ink); } }
+  .lenses__n { color: var(--accent); }
+  @media (max-width: 26rem) { .lenses__n { display: none; } .lenses ol { padding: 0; } .lenses a { padding: 0 0.3rem; } }
+  .lenses__progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  @supports (animation-timeline: scroll()) {
+    .lenses__progress { animation: grow linear both; animation-timeline: scroll(root); }
+  }
+  @keyframes grow { to { transform: scaleX(1); } }
+
+  /* ---------- Reading column ---------- */
+  main { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem) 0; }
+  .intro {
+    max-width: 44rem; margin: 0 auto clamp(3rem, 8vw, 6rem);
+    font-size: clamp(1.2rem, 1rem + 0.9vw, 1.6rem); line-height: 1.45; text-wrap: pretty;
+  }
+  .chapter {
+    max-width: 60rem; margin: 0 auto clamp(4rem, 10vw, 8rem);
+    display: grid; gap: 0.75rem;
+  }
+  @media (min-width: 64rem) {
+    .chapter { grid-template-columns: 11rem minmax(0, var(--measure)); gap: 3rem; justify-content: center; }
+    .chapter__label { position: sticky; top: 5rem; align-self: start; }
+  }
+  .chapter__label { font: 500 0.875rem/1.4 var(--mono); color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  .chapter__label span { color: var(--accent); margin-right: 0.35rem; }
+  .chapter__body { max-width: var(--measure); }
+  .chapter__body > * + * { margin-top: 1.25em; }
+  h2 { font-weight: 620; font-size: clamp(1.8rem, 1.3rem + 2.2vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+  .chapter__body p { text-wrap: pretty; }
+  .beat {
+    font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.9rem); line-height: 1.3; font-weight: 560; letter-spacing: -0.015em;
+    padding-left: 1rem; border-left: 3px solid var(--accent);
+  }
+  .last { font-size: clamp(1.8rem, 1.2rem + 3vw, 3.4rem); line-height: 1.05; font-weight: 650; letter-spacing: -0.035em; color: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .chapter__body > figure, .beat { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+
+  figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+  figure { margin-block: 2.25em !important; }
+
+  /* ---------- Process: two timelines ---------- */
+  /* Widths as unitless % of the track: --m1 mechanical before, --m2 mechanical after, --d decisions (same in both rows) */
+  .timeline { display: grid; gap: 1.25rem; --m1: 78; --m2: 12; --d: 22; }
+  @media (max-width: 40rem) { .timeline { --m1: 60; --m2: 10; --d: 40; } }
+  .track__head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font: 500 0.875rem/1.4 var(--mono); margin-bottom: 0.4rem; }
+  .track__time { color: var(--accent); }
+  .bar { display: flex; height: 3rem; }
+  .seg { position: relative; display: flex; align-items: center; padding: 0 0.6rem; overflow: hidden; font: 500 0.875rem/1 var(--mono); white-space: nowrap; }
+  .seg--mech { flex: 0 0 calc(var(--m1) * 1%); background: repeating-linear-gradient(-45deg, var(--hatch) 0 2px, transparent 2px 9px), var(--surface); border: 1px solid var(--line-strong); color: var(--muted); }
+  .track--after .seg--mech { flex-basis: calc(var(--m2) * 1%); }
+  .seg--dec { flex: 0 0 calc(var(--d) * 1%); background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .track--after .seg--mech { transform-origin: left; animation: shrink linear both; animation-timeline: view(); animation-range: entry 80% cover 55%; }
+      .track--after .seg--dec { animation: slide linear both; animation-timeline: view(); animation-range: entry 80% cover 55%; }
+    }
+  }
+  /* The "after" row starts looking like the "before" row, then the floor shrinks and the decisions slide back */
+  @keyframes shrink { from { transform: scaleX(calc(var(--m1) / var(--m2))); } }
+  @keyframes slide { from { transform: translateX(calc((var(--m1) - var(--m2)) / var(--d) * 100%)); } }
+
+  /* ---------- Product: the formula ---------- */
+  .formula { padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); }
+  .formula__eq { font: 600 clamp(1.8rem, 1.2rem + 2.5vw, 2.8rem)/1 var(--mono); letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+  .formula__eq b { transition: color 0.25s var(--ease); }
+  .formula__eq b.is-zero { color: var(--accent); text-decoration: line-through; text-decoration-thickness: 3px; }
+  .formula__sliders { display: grid; gap: 0.25rem; }
+  .formula__sliders label { display: grid; grid-template-columns: 9.5rem 1fr 2.5rem; align-items: center; gap: 0.75rem; min-height: 44px; font-size: 1rem; }
+  .formula__sliders label b { font-family: var(--mono); color: var(--accent); }
+  .formula__sliders output { font: 500 1rem/1 var(--mono); text-align: right; }
+  input[type='range'] { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  @media (max-width: 30rem) {
+    .formula__sliders label { grid-template-columns: 1fr 2.5rem; row-gap: 0; }
+    .formula__sliders label > span { grid-column: 1 / -1; padding-top: 0.5rem; }
+  }
+  .formula__result { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; gap: 0.4rem; }
+  .formula__result p { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .formula__k { font: 500 0.875rem/1.4 var(--mono); color: var(--muted); }
+  .formula__c { font: 650 2rem/1 var(--mono); color: var(--accent); }
+  .formula__avg { font: 500 1.25rem/1 var(--mono); color: var(--muted); }
+  .meter { height: 0.6rem; background: var(--bg); border: 1px solid var(--line); margin-bottom: 0.6rem; }
+  .meter span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--v)); transition: transform 0.35s var(--ease); }
+  .meter--muted span { background: var(--line-strong); }
+  .formula__presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .formula__presets button {
+    min-height: 44px; padding: 0.5rem 0.9rem; font: 500 0.9375rem/1.25 var(--sans); color: var(--ink);
+    background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  @media (hover: hover) { .formula__presets button:hover { background: var(--accent-soft); border-color: var(--accent); } }
+  .formula__presets button:focus-visible { background: var(--accent-soft); border-color: var(--accent); }
+  .formula__presets button:active { transform: scale(0.98); }
+
+  /* ---------- Press: the two rankings ---------- */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .stats figcaption { grid-column: 1 / -1; margin-top: 0; }
+  .stat { padding: 1.25rem; border-top: 3px solid var(--accent); background: var(--surface); }
+  .stat__n { font-weight: 650; font-size: clamp(3.5rem, 2.5rem + 4vw, 5.5rem); line-height: 0.9; letter-spacing: -0.05em; }
+  .stat__n sup { font-size: 0.35em; letter-spacing: 0; vertical-align: top; margin-left: 0.1em; position: relative; top: 0.3em; }
+  .stat__t { margin-top: 0.75rem !important; font-size: 1rem; line-height: 1.45; color: var(--muted); }
+
+  /* ---------- Closing: the two gates ---------- */
+  .gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .gate { padding: 1.25rem; min-height: 9rem; display: grid; align-content: space-between; gap: 1rem; }
+  .gate--open { border: 1px dashed var(--line-strong); color: var(--muted); }
+  .gate--open .gate__q { text-decoration: line-through; text-decoration-color: var(--line-strong); }
+  .gate--stand { border: 2px solid var(--accent); background: var(--accent-soft); }
+  .gate__tag { font: 500 0.875rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; }
+  .gate--stand .gate__tag { color: var(--accent); }
+  .gate__q { font-size: 1.15rem; line-height: 1.35; font-weight: 560; }
+
+  /* ---------- Appendix ---------- */
+  .appendix { max-width: var(--measure); margin: 0 auto clamp(3rem, 7vw, 5rem); }
+  #statement { padding-top: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--line); }
+  .appendix__label { font: 500 0.875rem/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.75rem; }
+  .appendix h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); margin-bottom: 1.25rem; }
+  .appendix p + p { margin-top: 1.1em; }
+  .refs { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
+  .refs li { padding-left: 2em; text-indent: -2em; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+
+  /* ---------- Footer ---------- */
+  .foot {
+    padding: 2rem clamp(1.25rem, 4vw, 3rem) 3rem; border-top: 1px solid var(--line);
+    font: 0.875rem/1.7 var(--mono); color: var(--muted); display: grid; gap: 0.25rem; text-align: center;
+  }
+  .foot a { display: inline-block; padding-block: 0.7rem; }
+</style>

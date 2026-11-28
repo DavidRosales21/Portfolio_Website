@@ -6,6 +6,7 @@
  * project — the structure was planned together in person, then split. David's part is what his commits show (food model,
  * Day page, shopping list, DI singletons for the planner and his pages, UML, README, pictures).
  * NO teammates' names or roles anywhere (David, 2026-11-13): other parts are credited to "a teammate" / "the team".
+ * Copy rewritten with David on 2026-11-17 (content/reescritura-2026-11-es.md).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SmartCaloriesShot from '../components/SmartCaloriesShot.astro';
@@ -24,90 +25,82 @@ const f = site.smartCalories;
 const c = {
   en: {
     title: 'Smart Calories Case Study: a C# .NET MAUI Meal Planner',
-    description: 'How a team of three built Smart Calories by hand, a C# .NET MAUI meal and workout planner, and David Rosales’s part: the food model, Day page and shopping list.',
-    h1: 'Smart Calories: plan your meals, reach your calorie goal',
-    intro: 'A meal and workout planner that my team of three built by hand in C# and .NET MAUI for a Sheridan course — no AI coding tools. You set a weight goal, plan each day’s meals and workouts, and get a shopping list for any range of dates. I wrote the food model, the Day page and the shopping list.',
-    facts: [['Course', f.course.en], ['Team', 'Three Sheridan students, including me'], ['My part', 'Food model · Day page · shopping list · UML'], ['When', f.dates.en]],
-    status: 'Status', statusText: 'Finished · written by hand, no AI',
-    repo: 'See the code on GitHub',
+    description: 'How three students built Smart Calories by hand, a C# .NET MAUI meal and workout planner, and David Rosales’s part: the meal model, Day page and shopping list.',
+    h1: 'Smart Calories: plan your meals and reach your goal',
+    intro: 'A meal and workout app that three of us built for a Sheridan class, in C# and .NET MAUI. No AI: we wrote every line ourselves. My part: the meal model, the Day page and the shopping list.',
+    facts: [['Class', f.course.en], ['Team', '3 Sheridan students'], ['My part', 'Meal model · Day page · shopping list · UML diagram'], ['When', f.dates.en]],
+    status: 'Status', statusText: 'Finished · by hand, no AI',
+    repo: 'Code on GitHub',
     ideaH2: 'What it’s for',
-    idea: 'Smart Calories helps someone reach a weight goal in the number of days they choose: it works out a daily calorie target, they plan each day around it, and the app tells them what to buy.',
+    idea: 'You set a weight goal and a date. The app works out how many calories to eat each day, you plan every day around that, and at the end it tells you what to buy.',
     whatH2: 'What it does',
     what: [
-      'A daily calorie target from age, height, weight, sex and activity (Mifflin–St Jeor), adjusted for the goal — and a warning instead of a plan below 700 calories a day',
-      'A planner: four meals from 27 recipes and an optional workout from 30, with calories eaten, burned and net against the goal',
-      'A Day page with each planned meal’s picture, recipe and ingredients, and the workout',
-      'A shopping list with every ingredient the plan needs between two dates',
-      'Recipes and workouts loaded from two JSON files',
+      'Works out your daily calories from age, height, weight, sex and activity (the Mifflin–St Jeor formula). If the plan drops below 700 calories a day, it warns you instead of creating it',
+      'You plan 4 meals a day (from 27 recipes) and an optional workout (from 30), and see what you eat, what you burn and the net against your goal',
+      'A page for each day with the picture, recipe and ingredients of every meal',
+      'A shopping list with everything you need between two dates',
     ],
     howH2: 'How we worked',
-    how: [
-      'We planned the app together, in person — the pages, the classes and how data moves between them — then split the work and built in parallel on one GitHub repository for three weeks.',
-      'No AI coding tools: the three of us wrote every line and fixed each other’s code when something broke. Every commit is in the public history.',
-    ],
+    how: 'We planned the app together, in person: the pages, the classes and how data moves from one to another. Then we split the work and built in parallel, in the same repo, for three weeks. No AI: if something broke, we fixed it among ourselves. It’s all in the public history.',
     partH2: 'What I did',
     part: [
-      ['The food model', 'An abstract FoodItem class and two classes built on it: an Ingredient stores its calories, a Meal adds up its ingredients’ — so a meal’s total always matches its recipe.'],
-      ['Sharing the plan', 'The planner keeps the saved days in one list. I registered it and my two pages as singletons with .NET MAUI’s dependency injection, so all three share one plan.'],
-      ['The shopping list', 'Walks through every day between two dates and lists each ingredient of the planned meals once, in an ObservableCollection bound to the screen.'],
-      ['The Day page', 'Shows a chosen day’s meals one by one — picture, recipe, ingredients — and its workout. A teammate later added the Load plan button and restyled it.'],
-      ['UML, report and pictures', 'The final class diagram, the README report and the pictures of every meal, ingredient and workout.'],
+      ['The meal model', 'A base class (FoodItem) and two that inherit from it: an ingredient knows its calories, and a meal adds up its ingredients’. So the total always matches the recipe.'],
+      ['One plan for every page', 'I registered the planner and my two pages as singletons, so all three share the same plan.'],
+      ['The shopping list', 'It goes through the days between two dates and lists each ingredient only once.'],
+      ['The Day page', 'It shows each meal of the day (picture, recipe, ingredients) and the workout. A teammate later added the Load plan button and restyled it.'],
+      ['UML, report and pictures', 'The final class diagram, the README report and the pictures of meals, ingredients and workouts.'],
     ],
     modelH2: 'Where my part fits',
     hardH2: 'The hardest part',
     nextH2: 'What’s next',
-    next: 'Today the plans live only in memory, so closing the app loses them. I plan to come back to Smart Calories to give it a real SQL database — planned, not started yet.',
-    faqH2: 'Questions about the project',
+    next: 'Today the plan is erased when you close the app. I want to come back to Smart Calories to save it in a SQL database. It’s planned, not started yet.',
+    faqH2: 'Questions',
     tocLabel: 'On this page',
     ctaH2: 'Want to talk about building one app as a team?',
     faq: [
-      { q: 'Was Smart Calories a team project?', a: 'Yes — three students in Sheridan’s PROG10065 course. We planned it together, then split it, and every part was needed. Mine was the food model, the Day page and the shopping list.' },
-      { q: 'Did you use AI to write it?', a: 'No. The three of us wrote it by hand, without AI coding tools. That’s the difference with studIA Notes, where I direct an AI coding assistant and review what it writes.' },
-      { q: 'Can I see the code?', a: 'Yes. The repository is public on GitHub with its full history, so you can see who wrote each part.' },
+      { q: 'Was it a team project?', a: 'Yes, three students in the PROG10065 class. We planned it together and then split the work. My part: the meal model, the Day page and the shopping list.' },
+      { q: 'Did you use AI?', a: 'No. The three of us wrote it by hand. That’s the difference with studIA Notes, where I use an AI assistant and review what it writes.' },
+      { q: 'Can I see the code?', a: 'Yes. The repo is public, with its full history: you can see who wrote each part.' },
     ],
   },
   es: {
     title: 'Caso Smart Calories: planificador de comidas en C# y .NET MAUI',
-    description: 'Cómo un equipo de tres hizo a mano Smart Calories, un planificador de comidas y ejercicio en C# y .NET MAUI, y la parte de David Rosales: modelo, día y compras.',
-    h1: 'Smart Calories: planea tus comidas y llega a tu meta de calorías',
-    intro: 'Un planificador de comidas y ejercicio que mi equipo de tres hizo a mano en C# y .NET MAUI para un curso de Sheridan, sin herramientas de IA. Pones una meta de peso, planeas las comidas y el ejercicio de cada día y obtienes la lista de la compra para las fechas que quieras. Yo escribí el modelo de comida, la página del día y la lista de la compra.',
-    facts: [['Curso', f.course.es], ['Equipo', 'Tres estudiantes de Sheridan, yo incluido'], ['Mi parte', 'Modelo de comida · página del día · lista de la compra · UML'], ['Cuándo', f.dates.es]],
-    status: 'Estado', statusText: 'Terminado · escrito a mano, sin IA',
-    repo: 'Ver el código en GitHub',
+    description: 'Cómo tres estudiantes hicimos a mano Smart Calories, un planificador de comidas y ejercicio en C# y .NET MAUI, y la parte de David Rosales: modelo, día y compras.',
+    h1: 'Smart Calories: planea tus comidas y llega a tu meta',
+    intro: 'Una app de comidas y ejercicio que hicimos tres estudiantes para una clase de Sheridan, en C# y .NET MAUI. Sin IA: cada línea la escribimos nosotros. Lo mío: el modelo de comidas, la página del día y la lista de compras.',
+    facts: [['Clase', f.course.es], ['Equipo', '3 estudiantes de Sheridan'], ['Mi parte', 'Modelo de comidas · página del día · lista de compras · diagrama UML'], ['Cuándo', f.dates.es]],
+    status: 'Estado', statusText: 'Terminado · a mano, sin IA',
+    repo: 'Código en GitHub',
     ideaH2: 'Para qué sirve',
-    idea: 'Smart Calories ayuda a alguien a llegar a una meta de peso en los días que elija: calcula una meta diaria de calorías, la persona planea cada día alrededor de ella y la app le dice qué comprar.',
+    idea: 'Le pones una meta de peso y una fecha. La app calcula cuántas calorías comer al día, tú planeas cada día con eso, y al final te dice qué comprar.',
     whatH2: 'Qué hace',
     what: [
-      'Una meta diaria de calorías según edad, estatura, peso, sexo y actividad (Mifflin–St Jeor), ajustada a la meta; por debajo de 700 calorías al día, avisa en vez de crear el plan',
-      'Un planificador: cuatro comidas entre 27 recetas y un ejercicio opcional entre 30, con las calorías comidas, quemadas y netas frente a la meta',
-      'Una página del día con la foto, la receta y los ingredientes de cada comida planeada, y el ejercicio',
-      'Una lista de la compra con todos los ingredientes que necesita el plan entre dos fechas',
-      'Recetas y ejercicios cargados desde dos archivos JSON',
+      'Calcula tus calorías diarias según edad, estatura, peso, sexo y actividad (fórmula Mifflin–St Jeor). Si el plan baja de 700 calorías al día, te avisa en vez de crearlo',
+      'Planeas 4 comidas al día (entre 27 recetas) y un ejercicio opcional (entre 30), y ves lo que comes, lo que quemas y el neto frente a tu meta',
+      'Una página por día con la foto, la receta y los ingredientes de cada comida',
+      'Una lista de compras con todo lo que necesitas entre dos fechas',
     ],
     howH2: 'Cómo trabajamos',
-    how: [
-      'Planeamos la app juntos, en persona —las páginas, las clases y cómo pasan los datos de una a otra—, nos repartimos el trabajo y construimos en paralelo en un solo repositorio de GitHub durante tres semanas.',
-      'Sin herramientas de IA: escribimos cada línea los tres y arreglábamos el código de los demás cuando algo se rompía. Cada commit está en el historial público.',
-    ],
+    how: 'Planeamos la app juntos, en persona: las páginas, las clases y cómo pasan los datos de una a otra. Después nos repartimos el trabajo y construimos en paralelo, en el mismo repo, durante tres semanas. Sin IA: si algo se rompía, lo arreglábamos entre nosotros. Todo está en el historial público.',
     partH2: 'Lo que hice yo',
     part: [
-      ['El modelo de comida', 'Una clase abstracta FoodItem y dos que heredan de ella: un Ingredient guarda sus calorías y una Meal suma las de sus ingredientes; su total siempre cuadra con la receta.'],
-      ['Compartir el plan', 'El planificador guarda los días en una lista. Lo registré con mis dos páginas como singletons (inyección de dependencias de .NET MAUI): las tres comparten un plan.'],
-      ['La lista de la compra', 'Recorre cada día entre dos fechas y pone una vez cada ingrediente de las comidas planeadas, en una ObservableCollection enlazada a la pantalla.'],
-      ['La página del día', 'Muestra las comidas del día elegido una a una —foto, receta, ingredientes— y su ejercicio. Un compañero añadió después el botón Load plan y le cambió el estilo.'],
-      ['UML, informe y fotos', 'El diagrama de clases final, el informe del README y las fotos de cada comida, ingrediente y ejercicio.'],
+      ['El modelo de comidas', 'Una clase base (FoodItem) y dos que heredan de ella: un ingrediente sabe sus calorías, y una comida suma las de sus ingredientes. Así el total siempre cuadra con la receta.'],
+      ['Un solo plan para todas las páginas', 'Registré el planificador y mis dos páginas como singletons, para que las tres compartan el mismo plan.'],
+      ['La lista de compras', 'Recorre los días entre dos fechas y pone cada ingrediente una sola vez.'],
+      ['La página del día', 'Muestra cada comida del día (foto, receta, ingredientes) y el ejercicio. Después un compañero le agregó el botón Load plan y le cambió el estilo.'],
+      ['UML, informe y fotos', 'El diagrama de clases final, el informe del README y las fotos de comidas, ingredientes y ejercicios.'],
     ],
     modelH2: 'Dónde encaja mi parte',
     hardH2: 'Lo más difícil',
     nextH2: 'Lo que sigue',
-    next: 'Hoy los planes viven solo en memoria, así que al cerrar la app se pierden. Pienso volver a Smart Calories para darle una base de datos SQL de verdad: está planeado, todavía sin empezar.',
-    faqH2: 'Preguntas sobre el proyecto',
+    next: 'Hoy el plan se borra al cerrar la app. Quiero volver a Smart Calories para guardarlo en una base de datos SQL. Está en planes, todavía sin empezar.',
+    faqH2: 'Preguntas',
     tocLabel: 'En esta página',
     ctaH2: '¿Hablamos de cómo se construye una app en equipo?',
     faq: [
-      { q: '¿Smart Calories fue un proyecto en equipo?', a: 'Sí: tres estudiantes del curso PROG10065 de Sheridan. Lo planeamos juntos, luego lo repartimos, y todas las partes hacían falta. La mía fue el modelo de comida, la página del día y la lista de la compra.' },
-      { q: '¿Usaste IA para escribirlo?', a: 'No. Lo escribimos los tres a mano, sin herramientas de IA. Esa es la diferencia con studIA Notes, donde dirijo a un asistente de programación con IA y reviso lo que escribe.' },
-      { q: '¿Puedo ver el código?', a: 'Sí. El repositorio es público en GitHub con todo su historial, así que se ve quién escribió cada parte.' },
+      { q: '¿Fue en equipo?', a: 'Sí, tres estudiantes de la clase PROG10065. Lo planeamos juntos y luego nos repartimos el trabajo. Lo mío: el modelo de comidas, la página del día y la lista de compras.' },
+      { q: '¿Usaron IA?', a: 'No. Lo escribimos los tres a mano. Esa es la diferencia con studIA Notes, donde uso un asistente de IA y reviso lo que escribe.' },
+      { q: '¿Puedo ver el código?', a: 'Sí. El repo es público, con todo su historial: se ve quién escribió cada parte.' },
     ],
   },
 }[lang];
@@ -152,14 +145,14 @@ const crumbs = [
         <h2 id="idea" data-reveal>{c.ideaH2}</h2>
         <p>{c.idea}</p>
         <h2 data-reveal>{c.whatH2}</h2>
-        <ul class="list">{c.what.map((w) => <li>{w}</li>)}</ul>
+        <ul class="points">{c.what.map((x) => <li>{x}</li>)}</ul>
       </div>
     </section>
 
     <section class="section section--surface">
       <div class="container container--narrow stack">
         <h2 id="how-we-worked" data-reveal>{c.howH2}</h2>
-        {c.how.map((p) => <p>{p}</p>)}
+        <p>{c.how}</p>
       </div>
     </section>
 
