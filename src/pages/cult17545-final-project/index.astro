@@ -88,7 +88,10 @@ const lenses = [
       <div class="hero__text">
         <p class="kicker">Option A · AI and the future of human creativity</p>
         <h1 id="title">Clearing the Mechanical Floor</h1>
-        <p class="hero__sub">How AI is moving creative work from building to deciding — and what that looked like for studIA</p>
+        <p class="hero__sub">How AI is moving creative work from building to deciding — and what that looked like for <span class="term"><button type="button" class="term__btn" aria-expanded="false" aria-controls="note-studia">studIA</button><span class="term__note" id="note-studia" role="note"><span class="term__card">
+          <span class="term__text"><b>studIA</b> is the note-taking app I’m building for university students: it turns handwritten notes, PDFs and scans into quizzes, flashcards and a study plan for the exam.</span>
+          <span class="term__links"><a href="/projects/studia-notes/">Read how I built it →</a><a href="https://studianotes.com" target="_blank" rel="noopener">studianotes.com ↗</a></span>
+        </span></span></span></p>
         <p class="hero__meta">David Rosales · Sheridan College · Route 2, Make it · November 2026</p>
       </div>
       <div class="floor" aria-hidden="true">
@@ -365,6 +368,25 @@ const lenses = [
         document.documentElement.addEventListener('pointerleave', () => { visible = false; pts.length = 0; wake(); });
         addEventListener('blur', () => { visible = false; pts.length = 0; wake(); });
       }
+
+      // studIA note: keep aria-expanded in sync, and let Esc / a second tap close it.
+      document.querySelectorAll<HTMLElement>('.term').forEach((term) => {
+        const btn = term.querySelector<HTMLButtonElement>('.term__btn')!;
+        const sync = () => btn.setAttribute('aria-expanded', String(term.matches(':focus-within, .is-open') && !term.classList.contains('is-closed')));
+        btn.addEventListener('click', () => {
+          const open = term.classList.contains('is-open'); // first click opens (focus alone doesn't count), second closes
+          term.classList.toggle('is-open', !open); term.classList.toggle('is-closed', open);
+          sync();
+        });
+        term.addEventListener('focusout', (e) => {
+          if (!term.contains(e.relatedTarget as Node)) { term.classList.remove('is-open', 'is-closed'); sync(); }
+        });
+        term.addEventListener('focusin', sync);
+        term.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { term.classList.remove('is-open'); term.classList.add('is-closed'); btn.focus(); sync(); }
+        });
+        term.addEventListener('mouseleave', () => { if (!term.contains(document.activeElement)) term.classList.remove('is-closed'); });
+      });
 
       // "Read as a paper" pop-up: offered once per visit when the reader reaches the second lens,
       // and any time from the top bar. Non-modal: it never blocks the text; Esc or "Keep reading here" closes it.
@@ -647,6 +669,42 @@ const lenses = [
   .appendix p + p { margin-top: 1.1em; }
   .refs { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
   .refs li { padding-left: 2em; text-indent: -2em; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+
+  /* ---------- "studIA" note in the subtitle ----------
+     Opens on hover (mouse), on tap or keyboard focus (CSS :focus-within, so it works without JS); Esc closes.
+     The card hangs from the subtitle's left edge so it never runs off a phone screen. */
+  .hero__sub { position: relative; }
+  .term__btn {
+    font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer;
+    text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.22em;
+    transition: color 0.2s var(--ease);
+  }
+  .term__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .term__note {
+    position: absolute; left: 0; top: 100%; z-index: 6; padding-top: 0.6rem; width: min(25rem, 100%);
+    visibility: hidden; opacity: 0; transform: translateY(-0.3rem);
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0s linear 0.2s;
+  }
+  .term:focus-within .term__note, .term.is-open .term__note { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  @media (hover: hover) {
+    .term:hover .term__note { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    .term__btn:hover { color: var(--accent); }
+  }
+  .term.is-closed .term__note { visibility: hidden; opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .term__note { transform: none; } }
+  .term__card {
+    display: block; padding: 1rem 1.1rem; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); box-shadow: 0 14px 40px rgb(0 0 0 / 0.2);
+    font-size: 1rem; line-height: 1.5; text-align: left;
+  }
+  .term__text { display: block; }
+  .term__text b { font-weight: 620; }
+  .term__links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.4rem; }
+  .term__links a {
+    display: inline-flex; align-items: center; min-height: 44px; font: 500 0.875rem/1.3 var(--mono);
+    color: var(--accent); text-decoration: none;
+  }
+  @media (hover: hover) { .term__links a:hover { text-decoration: underline; } }
 
   /* ---------- "Read as a paper": top-bar button + pop-up ---------- */
   .top__paper {
